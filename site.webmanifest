@@ -1,0 +1,21 @@
+{
+  "name": "YSN Works — Web Developer & Digital Creator",
+  "short_name": "YSN Works",
+  "description": "I craft stunning websites, build digital products, and bring ideas to life with modern technology.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#B51226",
+  "icons": [
+    {
+      "src": "assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

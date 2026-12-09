@@ -1,0 +1,7 @@
+# YSN Works — Robots Configuration
+# IMPORTANT: Replace https://YOUR-DOMAIN.com with your actual live domain before deployment.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://YOUR-DOMAIN.com/sitemap.xml

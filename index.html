@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- Primary SEO Meta Tags -->
+  <title>YSN Works — Web Developer &amp; Digital Creator | Lahore, Pakistan</title>
+  <meta name="title" content="YSN Works — Web Developer & Digital Creator | Lahore, Pakistan">
+  <meta name="description" content="YSN Works — Web Developer & Digital Creator with 2+ years of experience in Lahore, Pakistan. Crafting stunning websites, interactive 3D web experiences, and digital products.">
+  <meta name="keywords" content="YSN Works, Web Developer Lahore, 3D Web Design, GSAP Animations, Three.js Developer, E-commerce Websites, UI UX Design, Digital Products">
+  <meta name="author" content="YSN Works">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#09090B" id="metaThemeColor">
+
+  <!-- Canonical URL — IMPORTANT: Replace https://YOUR-DOMAIN.com with your actual live domain -->
+  <link rel="canonical" href="https://YOUR-DOMAIN.com/">
+
+  <!-- Open Graph / Facebook — IMPORTANT: Replace https://YOUR-DOMAIN.com with your actual live domain -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/">
+  <meta property="og:title" content="YSN Works — Web Developer & Digital Creator">
+  <meta property="og:description" content="I craft stunning websites, build digital products, and bring ideas to life with modern technology.">
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/assets/images/logo.png">
+  <meta property="og:site_name" content="YSN Works">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter / X Card — IMPORTANT: Replace https://YOUR-DOMAIN.com with your actual live domain -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://YOUR-DOMAIN.com/">
+  <meta name="twitter:title" content="YSN Works — Web Developer & Digital Creator">
+  <meta name="twitter:description" content="I craft stunning websites, build digital products, and bring ideas to life with modern technology.">
+  <meta name="twitter:image" content="https://YOUR-DOMAIN.com/assets/images/logo.png">
+
+  <!-- Favicon & Web Manifest -->
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo.png">
+  <link rel="apple-touch-icon" href="assets/images/logo.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Prevent theme flicker prior to first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ysn-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F7F6F4' : '#09090B');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Structured Data (JSON-LD) — IMPORTANT: Replace https://YOUR-DOMAIN.com with your actual live domain -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "YSN Works",
+        "jobTitle": "Web Developer & Digital Creator",
+        "url": "https://YOUR-DOMAIN.com/",
+        "email": "mailto:111.limitra.pk@gmail.com",
+        "telephone": "+923079649008",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lahore",
+          "addressCountry": "PK"
+        },
+        "sameAs": [
+          "https://www.instagram.com/ysn_works?stkn=MWVxb2JjMWIzc3h3dQ%3D%3D&utm_source=qr",
+          "https://www.tiktok.com/@ysn_works?_r=1&_t=ZN-99WgQX2zUKk"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "name": "YSN Works",
+        "description": "Web Developer & Digital Creator crafting custom websites, e-commerce storefronts, 3D animated web experiences, UI/UX design, and digital products.",
+        "url": "https://YOUR-DOMAIN.com/",
+        "telephone": "+923079649008",
+        "email": "111.limitra.pk@gmail.com",
+        "areaServed": "Worldwide",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lahore",
+          "addressCountry": "PK"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Syne (Display), Instrument Serif (Editorial Italic), Great Vibes (Signature), Plus Jakarta Sans (Body), JetBrains Mono (Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- External Libraries (CDNs with defer for non-blocking render) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <!-- Data & Application Modules -->
+  <script defer src="data/projects.js"></script>
+  <script defer src="data/products.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/preloader.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/three-scene.js"></script>
+  <script defer src="js/carousel.js"></script>
+  <script defer src="js/contact.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Editorial Preloader with Liquid Morphing Exit -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading YSN Works">
+    <div class="preloader__inner">
+      <div class="preloader__logo" aria-hidden="true">
+        <span class="brand-wordmark">
+          <span class="brand-wordmark__primary">YSN</span>
+          <span class="brand-wordmark__accent">Works</span>
+        </span>
+      </div>
+      <div class="preloader__meta">
+        <span class="preloader__label">INITIALIZING EXPERIENCE</span>
+        <span class="preloader__counter" id="preloaderCounter">00%</span>
+      </div>
+      <div class="preloader__track">
+        <div class="preloader__fill" id="preloaderFill"></div>
+      </div>
+    </div>
+    <svg class="preloader__liquid-svg" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+      <path id="preloaderLiquidPath" d="M0,0 L1440,0 L1440,320 Q720,320 0,320 Z"></path>
+    </svg>
+  </div>
+
+  <!-- Ambient 3D WebGL Stage + Graceful Fallback -->
+  <div class="webgl-stage" aria-hidden="true">
+    <canvas id="webglCanvas" class="webgl-stage__canvas"></canvas>
+    <div id="webglFallback" class="webgl-stage__fallback">
+      <div class="fallback-orb fallback-orb--primary"></div>
+      <div class="fallback-orb fallback-orb--secondary"></div>
+    </div>
+    <div class="webgl-stage__vignette"></div>
+  </div>
+
+  <!-- SVG Filters for Subtle Liquid Morphing Effects -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="liquidMorphFilter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.022" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Floating Liquid Glass Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__glass">
+      <a href="#home" class="navbar__brand" aria-label="YSN Works Home">
+        <span class="brand-wordmark brand-wordmark--nav">
+          <span class="brand-wordmark__primary">YSN</span>
+          <span class="brand-wordmark__accent">Works</span>
+          <span class="brand-wordmark__dot" aria-hidden="true"></span>
+        </span>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Primary Navigation">
+        <ul class="navbar__links">
+          <li><a href="#home" class="navbar__link is-active" data-section="home">Home</a></li>
+          <li><a href="#about" class="navbar__link" data-section="about">About</a></li>
+          <li><a href="#portfolio" class="navbar__link" data-section="portfolio">Portfolio</a></li>
+          <li><a href="#products" class="navbar__link" data-section="products">Digital Products</a></li>
+          <li><a href="#contact" class="navbar__link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar__actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+        >
+          <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </span>
+          <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="mobile-menu-btn__line"></span>
+          <span class="mobile-menu-btn__line"></span>
+          <span class="mobile-menu-btn__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__backdrop" id="mobileDrawerBackdrop"></div>
+    <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer__header">
+        <span class="brand-wordmark brand-wordmark--nav">
+          <span class="brand-wordmark__primary">YSN</span>
+          <span class="brand-wordmark__accent">Works</span>
+        </span>
+        <button type="button" class="mobile-drawer__close" id="mobileDrawerClose" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__nav" aria-label="Mobile Navigation Links">
+        <a href="#home" class="mobile-drawer__link is-active" data-section="home"><span>01</span>Home</a>
+        <a href="#about" class="mobile-drawer__link" data-section="about"><span>02</span>About</a>
+        <a href="#portfolio" class="mobile-drawer__link" data-section="portfolio"><span>03</span>Portfolio</a>
+        <a href="#products" class="mobile-drawer__link" data-section="products"><span>04</span>Digital Products</a>
+        <a href="#contact" class="mobile-drawer__link" data-section="contact"><span>05</span>Contact</a>
+      </nav>
+
+      <div class="mobile-drawer__footer">
+        <div class="availability-pill">
+          <span class="availability-pill__dot" aria-hidden="true"></span>
+          <span>Available for new projects</span>
+        </div>
+        <p class="mobile-drawer__meta">Lahore, Pakistan &bull; +92 3079649008</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN SINGLE-PAGE CONTENT (6 SECTIONS ONLY)
+       ========================================================= -->
+  <main id="main-content">
+
+    <!-- 1. HOME / LANDING PAGE -->
+    <section class="section hero" id="home" aria-labelledby="heroHeading">
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="hero-ambient__glow"></div>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__eyebrow" data-hero-reveal>
+            <span class="eyebrow-tag">
+              <span class="eyebrow-tag__pulse" aria-hidden="true"></span>
+              <span>Web Developer &amp; Digital Creator</span>
+            </span>
+          </div>
+
+          <h1 class="hero__title" id="heroHeading" data-kinetic>
+            <span class="hero__intro-line">Hi, I&rsquo;m</span>
+            <span class="hero__brand-line">
+              <span class="text-crimson">YSN</span> Works
+            </span>
+          </h1>
+
+          <div class="hero__swoosh" aria-hidden="true" data-hero-reveal>
+            <svg viewBox="0 0 280 14" fill="none" preserveAspectRatio="none">
+              <path d="M2 10C72 3 196 2 278 7" stroke="#B51226" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <p class="hero__description" data-hero-reveal>
+            I craft stunning websites, build digital products, and bring ideas to life with modern technology.
+          </p>
+
+          <div class="hero__actions" data-hero-reveal>
+            <a href="#portfolio" class="btn btn--primary btn--crimson-glow" data-scroll-to="portfolio">
+              <span>Explore My Work</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn--glass" data-scroll-to="contact">
+              <span>Let's Work Together</span>
+            </a>
+          </div>
+
+          <!-- Sleek 3-Column Dark Glass Fact Bar (Verified Details Only) -->
+          <div class="hero__facts-card" data-hero-reveal>
+            <div class="hero-fact">
+              <span class="hero-fact__icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </span>
+              <strong class="hero-fact__value">2+</strong>
+              <span class="hero-fact__label">Years Experience</span>
+            </div>
+            <div class="hero-fact__sep" aria-hidden="true"></div>
+            <div class="hero-fact">
+              <span class="hero-fact__icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <strong class="hero-fact__value">Lahore</strong>
+              <span class="hero-fact__label">Pakistan</span>
+            </div>
+            <div class="hero-fact__sep" aria-hidden="true"></div>
+            <div class="hero-fact">
+              <span class="hero-fact__icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </span>
+              <strong class="hero-fact__value">Available</strong>
+              <span class="hero-fact__label">New Projects</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Floating Portrait Composition with Crimson Rim Lighting -->
+        <div class="hero__visual" data-hero-portrait>
+          <div class="portrait-stage" id="heroPortraitStage">
+            <div class="portrait-stage__rim-glow" aria-hidden="true"></div>
+            <div class="portrait-stage__neon-arc portrait-stage__neon-arc--1" aria-hidden="true"></div>
+            <div class="portrait-stage__neon-arc portrait-stage__neon-arc--2" aria-hidden="true"></div>
+
+            <div class="portrait-stage__card" data-parallax-depth="16">
+              <img
+                src="assets/images/profile-portrait.webp"
+                alt="YSN Works — Web Developer and Digital Creator portrait"
+                class="portrait-stage__img portrait-stage__img--dark"
+                width="768"
+                height="1024"
+                decoding="async"
+                onerror="this.closest('.portrait-stage').classList.add('is-placeholder');"
+              >
+              <img
+                src="assets/images/profile-portrait-light.webp"
+                alt="YSN Works — Web Developer and Digital Creator portrait"
+                class="portrait-stage__img portrait-stage__img--light"
+                width="768"
+                height="1024"
+                decoding="async"
+                onerror="this.closest('.portrait-stage').classList.add('is-placeholder');"
+              >
+
+              <!-- Graceful Fallback Placeholder if portrait is removed -->
+              <div class="portrait-stage__placeholder" aria-hidden="true">
+                <span class="portrait-stage__placeholder-code">assets/images/profile-portrait.webp</span>
+                <span class="portrait-stage__placeholder-sub">Portrait Placeholder</span>
+              </div>
+
+              <div class="portrait-stage__edge-fade" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll-cue" data-scroll-to="about" aria-label="Scroll to About Me section">
+        <span class="hero__scroll-line"></span>
+        <span class="hero__scroll-text">Scroll</span>
+      </a>
+    </section>
+
+    <!-- Liquid Morphing Section Divider -->
+    <div class="liquid-divider" aria-hidden="true">
+      <svg class="liquid-divider__svg" viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path class="liquid-divider__path" data-morph-target="M0,45 C360,92 1080,-2 1440,45 L1440,90 L0,90 Z" d="M0,64 C420,16 1020,88 1440,32 L1440,90 L0,90 Z"></path>
+      </svg>
+    </div>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section class="section about" id="about" aria-labelledby="aboutHeading">
+      <div class="container">
+        <header class="section-header" data-scroll-reveal>
+          <span class="section-eyebrow">01 — About Me</span>
+          <h2 class="sr-only" id="aboutHeading">About Me — YSN Works</h2>
+        </header>
+      </div>
+
+      <!-- Frameless Full-Width Editorial Showcase matching reference design + landing page mood -->
+      <div class="about-poster" data-scroll-reveal>
+        <div class="about-poster__media">
+          <img
+            src="assets/images/about-editorial.webp"
+            alt="YSN Works in black coat centered in front of About Me editorial typography"
+            class="about-poster__img about-poster__img--dark"
+            loading="lazy"
+            width="1408"
+            height="768"
+            onerror="this.src='assets/images/about-portrait.webp';"
+          >
+          <img
+            src="assets/images/about-editorial-light.webp"
+            alt="YSN Works in black coat centered in front of About Me editorial typography"
+            class="about-poster__img about-poster__img--light"
+            loading="lazy"
+            width="1408"
+            height="768"
+            onerror="this.src='assets/images/about-portrait.webp';"
+          >
+          <div class="about-poster__vignette" aria-hidden="true"></div>
+        </div>
+
+        <div class="container about-poster__overlay">
+          <div class="about-poster__signature" aria-hidden="true">YSN Works</div>
+          <p class="about-poster__bio">
+            I'm a web developer and digital creator focused on building modern, visually engaging, and high-performing digital experiences. I combine design, technology, and creativity to turn ideas into functional websites and digital products.
+          </p>
+          <div class="about-poster__meta-bar">
+            <span class="about-poster__corner">YSN WORKS</span>
+            <span class="about-poster__stars" aria-hidden="true">&#10022; &nbsp; &#10022; &nbsp; &#10022;</span>
+            <span class="about-poster__corner">LAHORE &bull; 2+ YEARS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Core Skills & Services Offered -->
+        <div class="about__pillars about__pillars--below">
+          <div class="pillar-panel" data-scroll-reveal>
+            <div class="pillar-panel__header">
+              <span class="pillar-panel__index">A</span>
+              <h3 class="pillar-panel__title">Core Skills</h3>
+            </div>
+            <ul class="editorial-list" aria-label="Core Skills">
+              <li>Frontend Web Development</li>
+              <li>E-commerce Websites</li>
+              <li>UI/UX Design</li>
+              <li>3D Web Development</li>
+              <li>GSAP Animations</li>
+              <li>Three.js</li>
+              <li>Responsive Web Design</li>
+              <li>Website Redesign</li>
+            </ul>
+          </div>
+
+          <div class="pillar-panel" data-scroll-reveal>
+            <div class="pillar-panel__header">
+              <span class="pillar-panel__index">B</span>
+              <h3 class="pillar-panel__title">Services Offered</h3>
+            </div>
+            <ul class="editorial-list" aria-label="Services Offered">
+              <li>Custom Website Development</li>
+              <li>E-commerce Development</li>
+              <li>Landing Page Development</li>
+              <li>Website Redesign</li>
+              <li>3D Animated Websites</li>
+              <li>AI Automation</li>
+              <li>Website Maintenance</li>
+              <li>UI/UX Design</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Technologies Bento Strip -->
+        <div class="tech-showcase" data-scroll-reveal>
+          <div class="tech-showcase__head">
+            <span class="section-eyebrow">Technology Stack</span>
+            <p class="tech-showcase__note">Modern web frameworks, motion engines, and CMS ecosystems powering production builds.</p>
+          </div>
+
+          <div class="tech-grid" role="list" aria-label="Technologies">
+            <div class="tech-tile" role="listitem">
+              <div class="tech-tile__icon">
+                <img src="assets/icons/html5.svg" alt="HTML5 icon" width="28" height="28" loading="lazy">
+              </div>
+              <div class="tech-tile__meta">
+                <span class="tech-tile__name">HTML</span>
+                <span class="tech-tile__tag">Semantic Markup</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" role="listitem">
+              <div class="tech-tile__icon">
+                <img src="assets/icons/css3.svg" alt="CSS3 icon" width="28" height="28" loading="lazy">
+              </div>
+              <div class="tech-tile__meta">
+                <span class="tech-tile__name">CSS</span>
+                <span class="tech-tile__tag">Architecture &amp; Layout</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" role="listitem">
+              <div class="tech-tile__icon">
+                <img src="assets/icons/javascript.svg" alt="JavaScript icon" width="28" height="28" loading="lazy">
+              </div>
+              <div class="tech-tile__meta">
+                <span class="tech-tile__name">JavaScript</span>
+                <span class="tech-tile__tag">Interactive Logic</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" role="listitem">
+              <div class="tech-tile__icon">
+                <img src="assets/icons/react.svg" alt="React icon" width="28" height="28" loading="lazy">
+              </div>
+              <div class="tech-tile__meta">
+                <span class="tech-tile__name">React</span>
+                <span class="tech-tile__tag">Component UI</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" role="listitem">
+              <div class="tech-tile__icon tech-tile__icon--invert">
+                <img src="assets/icons/threejs.svg" alt="Three.js icon" width="28" height="28" loading="lazy">
+              </div>
+              <div class="tech-tile__meta">
+                <span class="tech-tile__name">Three.js</span>
+                <span class="tech-tile__tag">WebGL &amp; 3D Depth</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" role="listitem">
+              <div class="tech-tile__icon">
+                <img src="assets/icons/gsap.svg" alt="GSAP icon" width="28" height="28" loading="lazy">
+              </div>
+              <div class="tech-tile__meta">
+                <span class="tech-tile__name">GSAP</span>
+                <span class="tech-tile__tag">Motion Choreography</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" role="listitem">
+              <div class="tech-tile__icon">
+                <img src="assets/icons/tailwind.svg" alt="Tailwind CSS icon" width="28" height="28" loading="lazy">
+              </div>
+              <div class="tech-tile__meta">
+                <span class="tech-tile__name">Tailwind CSS</span>
+                <span class="tech-tile__tag">Utility Design Systems</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" role="listitem">
+              <div class="tech-tile__icon">
+                <img src="assets/icons/wordpress.svg" alt="WordPress icon" width="28" height="28" loading="lazy">
+              </div>
+              <div class="tech-tile__meta">
+                <span class="tech-tile__name">WordPress</span>
+                <span class="tech-tile__tag">CMS &amp; WooCommerce</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PORTFOLIO SECTION -->
+    <section class="section portfolio" id="portfolio" aria-labelledby="portfolioHeading">
+      <div class="container">
+        <div class="section-header section-header--split" data-scroll-reveal>
+          <div>
+            <span class="section-eyebrow">02 — Selected Work</span>
+            <h2 class="section-title" id="portfolioHeading" data-kinetic>
+              Portfolio <span class="serif-italic text-crimson">Showcase</span>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            Live client websites engineered for visual clarity, responsive performance, and conversion-focused user journeys. Drag, swipe, or click any project to inspect details.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3D Infinite-Loop Coverflow Carousel -->
+      <div class="coverflow" id="portfolioCoverflow" aria-roledescription="carousel" aria-label="Portfolio Projects">
+        <div class="coverflow__stage" id="coverflowStage" tabindex="0" aria-label="Portfolio carousel stage. Use left and right arrow keys to navigate.">
+          <div class="coverflow__track" id="coverflowTrack"></div>
+        </div>
+
+        <div class="container coverflow__controls">
+          <div class="coverflow__counter">
+            <span id="coverflowCurrent">01</span>
+            <span class="coverflow__slash">/</span>
+            <span id="coverflowTotal">04</span>
+          </div>
+
+          <div class="coverflow__dots" id="coverflowDots" role="tablist" aria-label="Select project slide"></div>
+
+          <div class="coverflow__arrows">
+            <button type="button" class="circle-btn" id="coverflowPrev" aria-label="Previous project">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+              </svg>
+            </button>
+            <button type="button" class="circle-btn" id="coverflowNext" aria-label="Next project">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case Study Modal within Portfolio Section -->
+      <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle" aria-hidden="true">
+        <div class="modal__backdrop" data-modal-close></div>
+        <div class="modal__dialog">
+          <button type="button" class="modal__close" id="projectModalClose" aria-label="Close case study">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+
+          <div class="modal__media">
+            <img src="" alt="" id="modalProjectImage" class="modal__img">
+          </div>
+
+          <div class="modal__body">
+            <span class="modal__category" id="modalProjectCategory"></span>
+            <h3 class="modal__title" id="modalProjectTitle"></h3>
+            <p class="modal__desc" id="modalProjectDesc"></p>
+            <p class="modal__details" id="modalProjectDetails"></p>
+
+            <div class="modal__tech-wrap">
+              <span class="modal__tech-label">Verified Stack</span>
+              <div class="modal__tech-list" id="modalProjectTech"></div>
+            </div>
+
+            <div class="modal__actions">
+              <a href="#" id="modalProjectLink" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+                <span>Visit Live Website</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
+              <button type="button" class="btn btn--glass" data-modal-close>Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Liquid Morphing Section Divider -->
+    <div class="liquid-divider liquid-divider--flip" aria-hidden="true">
+      <svg class="liquid-divider__svg" viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path class="liquid-divider__path" data-morph-target="M0,38 C480,88 960,0 1440,52 L1440,90 L0,90 Z" d="M0,56 C380,10 1060,84 1440,28 L1440,90 L0,90 Z"></path>
+      </svg>
+    </div>
+
+    <!-- 4. DIGITAL PRODUCTS SECTION -->
+    <section class="section products" id="products" aria-labelledby="productsHeading">
+      <div class="container">
+        <div class="section-header section-header--split" data-scroll-reveal>
+          <div>
+            <span class="section-eyebrow">03 — Digital Products</span>
+            <h2 class="section-title" id="productsHeading" data-kinetic>
+              Digital <span class="serif-italic text-crimson">Storefront</span>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            Crafted templates, systems, and guides designed to accelerate creative workflows. Direct ordering via WhatsApp.
+          </p>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="products__filters" id="productFilters" role="tablist" aria-label="Digital product categories"></div>
+
+        <!-- Dynamic Products Area (Featured Carousel + Grid OR Polished Empty State) -->
+        <div id="productsDynamicRegion" data-scroll-reveal></div>
+      </div>
+
+      <!-- Product Details Modal -->
+      <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle" aria-hidden="true">
+        <div class="modal__backdrop" data-product-modal-close></div>
+        <div class="modal__dialog">
+          <button type="button" class="modal__close" id="productModalClose" aria-label="Close product details">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+          <div class="modal__media">
+            <img src="" alt="" id="modalProductImage" class="modal__img">
+          </div>
+          <div class="modal__body">
+            <span class="modal__category" id="modalProductCategory"></span>
+            <h3 class="modal__title" id="modalProductTitle"></h3>
+            <p class="modal__price" id="modalProductPrice"></p>
+            <p class="modal__desc" id="modalProductDesc"></p>
+            <p class="modal__details" id="modalProductDetails"></p>
+            <div class="modal__actions">
+              <a href="#" id="modalProductOrderBtn" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+                <span>Order via WhatsApp</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
+              <button type="button" class="btn btn--glass" data-product-modal-close>Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT ME SECTION -->
+    <section class="section contact" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="contact__layout">
+          <!-- Left: Editorial Callout & Direct Channels -->
+          <div class="contact__info" data-scroll-reveal>
+            <span class="section-eyebrow">04 — Contact Me</span>
+            <h2 class="section-title" id="contactHeading" data-kinetic>
+              Let's Build Something <span class="serif-italic text-crimson">Remarkable</span>
+            </h2>
+            <p class="contact__intro">
+              Have a website, 3D experience, or digital product in mind? Share your project brief and open a direct conversation on WhatsApp.
+            </p>
+
+            <div class="availability-pill availability-pill--lg">
+              <span class="availability-pill__dot" aria-hidden="true"></span>
+              <span>Available for new projects</span>
+            </div>
+
+            <div class="contact-channels">
+              <a href="https://wa.me/923079649008" target="_blank" rel="noopener noreferrer" class="channel-card">
+                <span class="channel-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  </svg>
+                </span>
+                <span class="channel-card__body">
+                  <span class="channel-card__label">WhatsApp</span>
+                  <strong class="channel-card__value">+92 3079649008</strong>
+                </span>
+              </a>
+
+              <a href="mailto:111.limitra.pk@gmail.com" class="channel-card">
+                <span class="channel-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                </span>
+                <span class="channel-card__body">
+                  <span class="channel-card__label">Email</span>
+                  <strong class="channel-card__value">111.limitra.pk@gmail.com</strong>
+                </span>
+              </a>
+            </div>
+
+            <div class="contact__socials">
+              <span class="contact__socials-label">Follow YSN Works</span>
+              <div class="social-row">
+                <a
+                  href="https://www.instagram.com/ysn_works?stkn=MWVxb2JjMWIzc3h3dQ%3D%3D&utm_source=qr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+                <a
+                  href="https://www.tiktok.com/@ysn_works?_r=1&_t=ZN-99WgQX2zUKk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+                  </svg>
+                  <span>TikTok</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 8-Field WhatsApp Project Brief Form -->
+          <div class="contact__form-wrap" data-scroll-reveal>
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="contact-form__grid">
+                <div class="form-field">
+                  <label for="contactName" class="form-label">Full Name <span class="req">*</span></label>
+                  <input type="text" id="contactName" name="fullName" class="form-input" placeholder="Your full name" autocomplete="name" required aria-describedby="errorName">
+                  <span class="form-error" id="errorName" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contactEmail" class="form-label">Email Address <span class="req">*</span></label>
+                  <input type="email" id="contactEmail" name="email" class="form-input" placeholder="you@company.com" autocomplete="email" required aria-describedby="errorEmail">
+                  <span class="form-error" id="errorEmail" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contactPhone" class="form-label">Phone Number <span class="req">*</span></label>
+                  <input type="tel" id="contactPhone" name="phone" class="form-input" placeholder="+92 300 0000000" autocomplete="tel" required aria-describedby="errorPhone">
+                  <span class="form-error" id="errorPhone" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contactBusiness" class="form-label">Business Name</label>
+                  <input type="text" id="contactBusiness" name="businessName" class="form-input" placeholder="Brand or company (optional)" autocomplete="organization" aria-describedby="errorBusiness">
+                  <span class="form-error" id="errorBusiness" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contactService" class="form-label">Service Required <span class="req">*</span></label>
+                  <select id="contactService" name="service" class="form-input form-select" required aria-describedby="errorService">
+                    <option value="">Select a service...</option>
+                    <option value="Custom Website Development">Custom Website Development</option>
+                    <option value="E-commerce Development">E-commerce Development</option>
+                    <option value="Landing Page Development">Landing Page Development</option>
+                    <option value="Website Redesign">Website Redesign</option>
+                    <option value="3D Animated Websites">3D Animated Websites</option>
+                    <option value="AI Automation">AI Automation</option>
+                    <option value="Website Maintenance">Website Maintenance</option>
+                    <option value="UI/UX Design">UI/UX Design</option>
+                  </select>
+                  <span class="form-error" id="errorService" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contactBudget" class="form-label">Budget <span class="req">*</span></label>
+                  <select id="contactBudget" name="budget" class="form-input form-select" required aria-describedby="errorBudget">
+                    <option value="">Select budget range...</option>
+                    <option value="Under $300">Under $300</option>
+                    <option value="$300 – $700">$300 – $700</option>
+                    <option value="$700 – $1,500">$700 – $1,500</option>
+                    <option value="$1,500 – $3,000">$1,500 – $3,000</option>
+                    <option value="$3,000+">$3,000+</option>
+                    <option value="Let's Discuss">Let's Discuss</option>
+                  </select>
+                  <span class="form-error" id="errorBudget" role="alert"></span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="contactDeadline" class="form-label">Project Deadline</label>
+                  <input type="text" id="contactDeadline" name="deadline" class="form-input" placeholder="e.g., 3 weeks, End of month, Flexible" aria-describedby="errorDeadline">
+                  <span class="form-error" id="errorDeadline" role="alert"></span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="contactDetails" class="form-label">Project Details <span class="req">*</span></label>
+                  <textarea id="contactDetails" name="details" class="form-input form-textarea" rows="4" placeholder="Tell me about your goals, target audience, features, or references..." required aria-describedby="errorDetails"></textarea>
+                  <span class="form-error" id="errorDetails" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="contact-form__footer">
+                <button type="submit" class="btn btn--primary btn--full" id="contactSubmitBtn">
+                  <span>Send Message</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                  </svg>
+                </button>
+                <p class="contact-form__notice">
+                  Clicking Send Message validates your brief and opens WhatsApp with your details pre-filled so you can review and send directly.
+                </p>
+              </div>
+
+              <!-- Honest Feedback / Fallback Panel -->
+              <div class="contact-feedback" id="contactFeedback" role="status" aria-live="polite" hidden>
+                <div class="contact-feedback__content">
+                  <strong class="contact-feedback__title" id="contactFeedbackTitle">WhatsApp Ready for Review</strong>
+                  <p class="contact-feedback__text" id="contactFeedbackText">
+                    WhatsApp has been opened with your formatted project brief. If it did not open automatically, use the direct link below or copy your message.
+                  </p>
+                  <div class="contact-feedback__actions">
+                    <a href="#" id="contactFallbackLink" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Open WhatsApp Manually</a>
+                    <button type="button" id="contactCopyBtn" class="btn btn--glass btn--sm">Copy Brief</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#home" class="footer__logo" aria-label="YSN Works Top">
+            <span class="brand-wordmark brand-wordmark--footer">
+              <span class="brand-wordmark__primary">YSN</span>
+              <span class="brand-wordmark__accent">Works</span>
+            </span>
+          </a>
+          <p class="footer__desc">
+            Web Developer &amp; Digital Creator based in Lahore, Pakistan. Crafting refined websites, interactive 3D experiences, and digital products.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Navigation</h3>
+          <ul class="footer__links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#products">Digital Products</a></li>
+            <li><a href="#contact">Contact Me</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Direct Contact</h3>
+          <ul class="footer__links">
+            <li><a href="https://wa.me/923079649008" target="_blank" rel="noopener noreferrer">WhatsApp: +92 3079649008</a></li>
+            <li><a href="mailto:111.limitra.pk@gmail.com">111.limitra.pk@gmail.com</a></li>
+            <li><span>Lahore, Pakistan</span></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Social</h3>
+          <ul class="footer__links">
+            <li><a href="https://www.instagram.com/ysn_works?stkn=MWVxb2JjMWIzc3h3dQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram (@ysn_works)</a></li>
+            <li><a href="https://www.tiktok.com/@ysn_works?_r=1&_t=ZN-99WgQX2zUKk" target="_blank" rel="noopener noreferrer">TikTok (@ysn_works)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; <span id="footerYear">2026</span> YSN Works. All rights reserved.</p>
+        <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+          <span>Back to Top</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | YSN Works</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#09090B" id="metaThemeColor">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo.png">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ysn-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="page-404">
+  <div class="webgl-stage" aria-hidden="true">
+    <div class="webgl-stage__fallback is-active">
+      <div class="fallback-orb fallback-orb--primary"></div>
+      <div class="fallback-orb fallback-orb--secondary"></div>
+    </div>
+    <div class="webgl-stage__vignette"></div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="navbar__glass">
+      <a href="index.html" class="navbar__brand" aria-label="YSN Works Home">
+        <span class="brand-wordmark brand-wordmark--nav">
+          <span class="brand-wordmark__primary">YSN</span>
+          <span class="brand-wordmark__accent">Works</span>
+          <span class="brand-wordmark__dot" aria-hidden="true"></span>
+        </span>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Primary Navigation">
+        <ul class="navbar__links">
+          <li><a href="index.html#home" class="navbar__link">Home</a></li>
+          <li><a href="index.html#about" class="navbar__link">About</a></li>
+          <li><a href="index.html#portfolio" class="navbar__link">Portfolio</a></li>
+          <li><a href="index.html#products" class="navbar__link">Digital Products</a></li>
+          <li><a href="index.html#contact" class="navbar__link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="index.html" class="btn btn--primary btn--sm">Return Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="error-404">
+    <div class="container error-404__inner">
+      <span class="section-eyebrow">Error 404 — Route Missing</span>
+      <h1 class="error-404__code" aria-label="404">4<span class="text-crimson">0</span>4</h1>
+      <h2 class="error-404__title">Page Not <span class="serif-italic text-crimson">Found</span></h2>
+      <p class="error-404__desc">
+        The page you requested does not exist or has been relocated. Return to the main YSN Works portfolio to explore projects, digital products, or start a conversation.
+      </p>
+      <div class="error-404__actions">
+        <a href="index.html" class="btn btn--primary">
+          <span>Return Home</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="index.html#portfolio" class="btn btn--glass">Explore Portfolio</a>
+        <a href="index.html#contact" class="btn btn--glass">Contact Me</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
