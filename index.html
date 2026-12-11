@@ -104,9 +104,12 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/digital-products.css">
+
+  <!-- Preload featured 3D book cover -->
+  <link rel="preload" as="image" href="assets/images/products/html-css-cover.webp">
 
   <!-- External Libraries (CDNs with defer for non-blocking render) -->
-  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
@@ -118,8 +121,8 @@
   <script defer src="js/theme.js"></script>
   <script defer src="js/preloader.js"></script>
   <script defer src="js/navigation.js"></script>
-  <script defer src="js/three-scene.js"></script>
   <script defer src="js/carousel.js"></script>
+  <script defer src="js/digital-products.js"></script>
   <script defer src="js/contact.js"></script>
   <script defer src="js/animations.js"></script>
   <script defer src="js/main.js"></script>
@@ -155,13 +158,8 @@
     </svg>
   </div>
 
-  <!-- Ambient 3D WebGL Stage + Graceful Fallback -->
+  <!-- Subtle Static Background Vignette -->
   <div class="webgl-stage" aria-hidden="true">
-    <canvas id="webglCanvas" class="webgl-stage__canvas"></canvas>
-    <div id="webglFallback" class="webgl-stage__fallback">
-      <div class="fallback-orb fallback-orb--primary"></div>
-      <div class="fallback-orb fallback-orb--secondary"></div>
-    </div>
     <div class="webgl-stage__vignette"></div>
   </div>
 
@@ -670,55 +668,66 @@
       </svg>
     </div>
 
-    <!-- 4. DIGITAL PRODUCTS SECTION -->
-    <section class="section products" id="products" aria-labelledby="productsHeading">
+    <!-- 4. DIGITAL PRODUCTS SECTION (3D INTERACTIVE BOOKSHELF) -->
+    <section class="section dp-section" id="products" aria-labelledby="productsHeading">
       <div class="container">
-        <div class="section-header section-header--split" data-scroll-reveal>
+        <div class="dp-header" data-dp-reveal>
           <div>
-            <span class="section-eyebrow">03 — Digital Products</span>
-            <h2 class="section-title" id="productsHeading" data-kinetic>
-              Digital <span class="serif-italic text-crimson">Storefront</span>
+            <span class="section-eyebrow">03 — Digital Library</span>
+            <h2 class="section-title dp-title" id="productsHeading">
+              Digital <span class="serif-italic text-crimson">Publications</span>
             </h2>
           </div>
-          <p class="section-subtitle">
-            Crafted templates, systems, and guides designed to accelerate creative workflows. Direct ordering via WhatsApp.
-          </p>
+          <div class="dp-header__meta">
+            <span class="dp-shelf-tag">Shelf 01 &bull; E-books &amp; Guides</span>
+            <p class="dp-subtitle">
+              Curated technical publications crafted by YSN Works. Hover or select a volume from the shelf to inspect its cover and edition details.
+            </p>
+          </div>
         </div>
 
-        <!-- Category Filter Bar -->
-        <div class="products__filters" id="productFilters" role="tablist" aria-label="Digital product categories"></div>
+        <!-- Data-driven 3D Bookshelf Stage -->
+        <div class="dp-workspace" id="dpWorkspace">
+          <div class="dp-shelf-column" data-dp-reveal>
+            <div class="dp-shelf-stage" id="dpShelfStage">
+              <div class="dp-shelf-ambient" aria-hidden="true"></div>
+              <div class="dp-books-row" id="dpBooksRow"></div>
+              <div class="dp-shelf-ledge" aria-hidden="true">
+                <div class="dp-shelf-ledge__top"></div>
+                <div class="dp-shelf-ledge__front"></div>
+                <div class="dp-shelf-ledge__underglow"></div>
+              </div>
+            </div>
 
-        <!-- Dynamic Products Area (Featured Carousel + Grid OR Polished Empty State) -->
-        <div id="productsDynamicRegion" data-scroll-reveal></div>
+            <div class="dp-interaction-hint" id="dpInteractionHint">
+              <span class="dp-interaction-hint__dot" aria-hidden="true"></span>
+              <span class="dp-hint-desktop">Hover to pull volume &bull; Click to open edition details</span>
+              <span class="dp-hint-mobile">Tap volume to reveal cover &bull; Tap again for details</span>
+            </div>
+          </div>
+
+          <!-- Selected Product Information Panel (Liquid Glass) -->
+          <aside class="dp-info-panel" id="dpInfoPanel" aria-live="polite" aria-label="Selected publication details">
+            <!-- Populated dynamically by js/digital-products.js -->
+          </aside>
+        </div>
       </div>
 
-      <!-- Product Details Modal -->
-      <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle" aria-hidden="true">
-        <div class="modal__backdrop" data-product-modal-close></div>
-        <div class="modal__dialog">
-          <button type="button" class="modal__close" id="productModalClose" aria-label="Close product details">
+      <!-- Edition Visual Preview Modal -->
+      <div class="dp-preview-modal" id="dpPreviewModal" role="dialog" aria-modal="true" aria-labelledby="dpPreviewTitle" aria-hidden="true">
+        <div class="dp-preview-modal__backdrop" data-dp-preview-close></div>
+        <div class="dp-preview-modal__dialog">
+          <button type="button" class="dp-preview-modal__close" id="dpPreviewClose" aria-label="Close preview">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <path d="M18 6L6 18M6 6l12 12"/>
             </svg>
           </button>
-          <div class="modal__media">
-            <img src="" alt="" id="modalProductImage" class="modal__img">
+          <div class="dp-preview-modal__header">
+            <span class="dp-preview-modal__label">Edition Visual Preview</span>
+            <h3 class="dp-preview-modal__title" id="dpPreviewTitle">HTML &amp; CSS Notes</h3>
           </div>
-          <div class="modal__body">
-            <span class="modal__category" id="modalProductCategory"></span>
-            <h3 class="modal__title" id="modalProductTitle"></h3>
-            <p class="modal__price" id="modalProductPrice"></p>
-            <p class="modal__desc" id="modalProductDesc"></p>
-            <p class="modal__details" id="modalProductDetails"></p>
-            <div class="modal__actions">
-              <a href="#" id="modalProductOrderBtn" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
-                <span>Order via WhatsApp</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17L17 7M7 7h10v10"/>
-                </svg>
-              </a>
-              <button type="button" class="btn btn--glass" data-product-modal-close>Close</button>
-            </div>
+          <div class="dp-preview-modal__media">
+            <img src="" alt="" id="dpPreviewImg" class="dp-preview-modal__img" loading="lazy">
           </div>
         </div>
       </div>
