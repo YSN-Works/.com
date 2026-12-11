@@ -1,0 +1,778 @@
+/* ============================================================
+   YSN WORKS — DIGITAL PRODUCTS: 3D INTERACTIVE BOOKSHELF
+   Strictly scoped to #products (.dp-*) — zero global overrides
+   ============================================================ */
+
+.dp-section {
+  position: relative;
+  overflow-x: clip;
+}
+
+.dp-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.dp-header__meta {
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dp-shelf-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.34rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--crimson-soft);
+  border: 1px solid rgba(181, 18, 38, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.dp-subtitle {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Workspace Layout */
+.dp-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4rem);
+}
+
+/* Bookshelf Stage */
+.dp-shelf-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.dp-shelf-stage {
+  position: relative;
+  width: 100%;
+  min-height: 455px;
+  padding: 2.5rem 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  perspective: 1800px;
+  perspective-origin: 50% 42%;
+}
+
+.dp-shelf-ambient {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, 88%);
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(181, 18, 38, 0.24) 0%, rgba(181, 18, 38, 0.05) 55%, transparent 74%);
+  filter: blur(42px);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.5s ease, transform 0.6s var(--ease-editorial);
+}
+
+[data-theme="light"] .dp-shelf-ambient {
+  background: radial-gradient(circle, rgba(181, 18, 38, 0.14) 0%, rgba(181, 18, 38, 0.03) 55%, transparent 74%);
+}
+
+.dp-books-row {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.5rem;
+  transform-style: preserve-3d;
+  padding-bottom: 4px;
+}
+
+/* Physical Shelf Ledge */
+.dp-shelf-ledge {
+  position: relative;
+  z-index: 2;
+  width: min(520px, 94%);
+  transform-style: preserve-3d;
+}
+
+.dp-shelf-ledge__top {
+  height: 16px;
+  background: linear-gradient(180deg, #1d1a1f 0%, #111015 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px 4px 0 0;
+  transform: perspective(600px) rotateX(55deg);
+  transform-origin: bottom center;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.dp-shelf-ledge__front {
+  height: 18px;
+  background: linear-gradient(180deg, #161419 0%, #0b0a0e 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(181, 18, 38, 0.35);
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="light"] .dp-shelf-ledge__top {
+  background: linear-gradient(180deg, #3c363a 0%, #262226 100%);
+  box-shadow: 0 -6px 20px rgba(17, 17, 21, 0.16);
+}
+
+[data-theme="light"] .dp-shelf-ledge__front {
+  background: linear-gradient(180deg, #272327 0%, #18161a 100%);
+  box-shadow: 0 18px 34px rgba(17, 17, 21, 0.2);
+}
+
+.dp-shelf-ledge__underglow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -14px;
+  height: 18px;
+  background: radial-gradient(ellipse at center, rgba(181, 18, 38, 0.42) 0%, transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+/* ============================================================
+   3D PHYSICAL BOOK GEOMETRY
+   ============================================================ */
+.dp-book-slot {
+  --book-w: 224px;
+  --book-h: 336px;
+  --book-d: 44px;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --sheen-x: 50%;
+  --sheen-y: 35%;
+
+  position: relative;
+  width: var(--book-w);
+  height: var(--book-h);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  outline: none;
+}
+
+.dp-book-shadow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -10px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, transparent 72%);
+  filter: blur(8px);
+  transform: scaleX(0.72);
+  opacity: 0.85;
+  pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.22, 1.25, 0.36, 1),
+              opacity 0.5s ease;
+}
+
+.dp-book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  /* Initial resting state: spine clearly visible on the shelf */
+  transform: translate3d(0, 0, 0) rotateY(70deg) rotateX(2deg);
+  transition: transform 0.72s cubic-bezier(0.22, 1.24, 0.36, 1);
+  animation: dpBookBreathe 4.8s ease-in-out infinite;
+}
+
+@keyframes dpBookBreathe {
+  0%, 100% {
+    margin-top: 0px;
+  }
+  50% {
+    margin-top: -5px;
+  }
+}
+
+/* Desktop Hover: Pull forward, rotate Y to expose cover, lift, cursor tilt */
+@media (hover: hover) and (pointer: fine) {
+  .dp-book-slot:hover .dp-book,
+  .dp-book-slot:focus-visible .dp-book {
+    animation-play-state: paused;
+    transform: translate3d(0, -14px, 68px)
+               rotateY(calc(16deg + var(--tilt-y)))
+               rotateX(var(--tilt-x));
+  }
+
+  .dp-book-slot:hover .dp-book-shadow,
+  .dp-book-slot:focus-visible .dp-book-shadow {
+    transform: translate3d(0, 10px, 0) scaleX(1.06);
+    opacity: 0.65;
+  }
+}
+
+/* Mobile First Tap: Reveal Front Cover */
+.dp-book-slot.is-revealed .dp-book {
+  animation-play-state: paused;
+  transform: translate3d(0, -10px, 56px) rotateY(8deg) rotateX(0deg);
+}
+
+.dp-book-slot.is-revealed .dp-book-shadow {
+  transform: translate3d(0, 8px, 0) scaleX(1.02);
+  opacity: 0.68;
+}
+
+/* Selected / Clicked State: Pulls further forward & faces user */
+.dp-book-slot.is-selected .dp-book {
+  animation-play-state: paused;
+  transform: translate3d(0, -16px, 98px)
+             rotateY(calc(-6deg + var(--tilt-y)))
+             rotateX(var(--tilt-x));
+}
+
+.dp-book-slot.is-selected .dp-book-shadow {
+  transform: translate3d(0, 14px, 0) scaleX(1.12);
+  opacity: 0.55;
+}
+
+/* 6 Book Faces */
+.dp-book__face {
+  position: absolute;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* 1. Front Cover */
+.dp-book__front {
+  width: var(--book-w);
+  height: var(--book-h);
+  transform: translateZ(calc(var(--book-d) / 2));
+  border-radius: 2px 6px 6px 2px;
+  overflow: hidden;
+  background: #0d0d10;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.dp-book__cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dp-book__crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.52) 0%, rgba(255, 255, 255, 0.12) 45%, transparent 100%);
+  pointer-events: none;
+}
+
+.dp-book__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--sheen-x) var(--sheen-y),
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(217, 27, 51, 0.08) 34%,
+    transparent 68%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.dp-book-slot:hover .dp-book__sheen,
+.dp-book-slot.is-selected .dp-book__sheen,
+.dp-book-slot.is-revealed .dp-book__sheen {
+  opacity: 1;
+}
+
+/* 2. Spine (Left Face — Initially Visible) */
+.dp-book__spine {
+  width: var(--book-d);
+  height: var(--book-h);
+  left: 50%;
+  margin-left: calc(var(--book-d) / -2);
+  transform: rotateY(-90deg) translateZ(calc(var(--book-w) / 2));
+  background: linear-gradient(90deg, #1b070b 0%, #310912 35%, #121217 80%, #09090b 100%);
+  border-left: 1px solid rgba(217, 27, 51, 0.45);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0.25rem;
+  color: #f5f5f5;
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.65);
+}
+
+.dp-book__spine-brand {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: #d91b33;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.dp-book__spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f5f5f5;
+}
+
+.dp-book__spine-band {
+  width: 60%;
+  height: 2px;
+  background: #b51226;
+  border-radius: 2px;
+}
+
+/* 3. Back Cover */
+.dp-book__back {
+  width: var(--book-w);
+  height: var(--book-h);
+  transform: rotateY(180deg) translateZ(calc(var(--book-d) / 2));
+  border-radius: 6px 2px 2px 6px;
+  background: linear-gradient(155deg, #16161c 0%, #09090b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 4. Right Paper Edges */
+.dp-book__pages-right {
+  width: calc(var(--book-d) - 4px);
+  height: calc(var(--book-h) - 8px);
+  top: 4px;
+  left: 50%;
+  margin-left: calc((var(--book-d) - 4px) / -2);
+  transform: rotateY(90deg) translateZ(calc(var(--book-w) / 2 - 2px));
+  background: repeating-linear-gradient(
+    90deg,
+    #e6e2da 0px,
+    #e6e2da 2px,
+    #c8c2b6 3px,
+    #e6e2da 4px
+  );
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.35);
+}
+
+/* 5. Top Paper Edges */
+.dp-book__pages-top {
+  width: calc(var(--book-w) - 4px);
+  height: calc(var(--book-d) - 4px);
+  top: 0;
+  left: 2px;
+  transform: rotateX(90deg) translateZ(calc((var(--book-d) - 4px) / 2));
+  background: repeating-linear-gradient(
+    0deg,
+    #ebe7df 0px,
+    #ebe7df 2px,
+    #cbc5b8 3px,
+    #ebe7df 4px
+  );
+}
+
+/* 6. Bottom Paper Edges */
+.dp-book__pages-bottom {
+  width: calc(var(--book-w) - 4px);
+  height: calc(var(--book-d) - 4px);
+  bottom: 0;
+  left: 2px;
+  transform: rotateX(-90deg) translateZ(calc((var(--book-d) - 4px) / 2));
+  background: #bdb7aa;
+}
+
+/* Hint Pill */
+.dp-interaction-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.dp-interaction-hint__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--crimson);
+}
+
+.dp-hint-mobile {
+  display: none;
+}
+
+/* ============================================================
+   PRODUCT INFORMATION PANEL (LIQUID GLASS)
+   ============================================================ */
+.dp-info-panel {
+  padding: clamp(1.65rem, 3.2vw, 2.35rem);
+  border-radius: var(--radius-lg);
+  background: var(--bg-glass);
+  backdrop-filter: blur(32px) saturate(210%);
+  -webkit-backdrop-filter: blur(32px) saturate(210%);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              opacity 0.45s ease;
+}
+
+.dp-info-panel.is-active {
+  border-color: rgba(181, 18, 38, 0.48);
+}
+
+.dp-teaser {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.dp-teaser__status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.dp-teaser__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.dp-teaser__copy {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.dp-teaser__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dp-price-tag {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/* Expanded Edition Details */
+.dp-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: dpPanelReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dpPanelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dp-details__top {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.dp-details__thumb {
+  width: 72px;
+  aspect-ratio: 9 / 14;
+  border-radius: var(--radius-xs);
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.dp-details__cat {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--crimson);
+  margin-bottom: 0.25rem;
+}
+
+.dp-details__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.dp-details__desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+.dp-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+}
+
+[data-theme="light"] .dp-meta-grid {
+  background: rgba(17, 17, 21, 0.03);
+}
+
+.dp-meta-item__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.dp-meta-item__value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dp-details__purchase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.35rem;
+}
+
+.dp-details__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.dp-details__note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Preview Modal */
+.dp-preview-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1010;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+
+.dp-preview-modal.is-open {
+  pointer-events: all;
+  visibility: visible;
+  opacity: 1;
+}
+
+.dp-preview-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--modal-backdrop);
+  backdrop-filter: blur(10px);
+}
+
+.dp-preview-modal__dialog {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.38s var(--ease-editorial);
+}
+
+.dp-preview-modal.is-open .dp-preview-modal__dialog {
+  transform: translateY(0) scale(1);
+}
+
+.dp-preview-modal__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+}
+
+.dp-preview-modal__close:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #f5f5f5;
+}
+
+.dp-preview-modal__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--crimson);
+}
+
+.dp-preview-modal__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.dp-preview-modal__media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #09090b;
+}
+
+.dp-preview-modal__img {
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  display: block;
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN (TABLET & MOBILE BOOKSHELF REDESIGN)
+   ============================================================ */
+@media (max-width: 1024px) {
+  .dp-workspace {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .dp-book-slot {
+    --book-w: 204px;
+    --book-h: 306px;
+    --book-d: 40px;
+  }
+}
+
+@media (max-width: 920px) {
+  .dp-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .dp-hint-desktop {
+    display: none;
+  }
+
+  .dp-hint-mobile {
+    display: inline;
+  }
+}
+
+@media (max-width: 640px) {
+  .dp-shelf-stage {
+    min-height: 360px;
+    padding: 1.5rem 0.75rem 0;
+  }
+
+  .dp-book-slot {
+    --book-w: 174px;
+    --book-h: 261px;
+    --book-d: 34px;
+  }
+
+  /* On mobile, start slightly angled so both spine and cover hint are inviting */
+  .dp-book {
+    transform: translate3d(0, 0, 0) rotateY(58deg) rotateX(2deg);
+  }
+
+  .dp-book-slot.is-revealed .dp-book,
+  .dp-book-slot.is-selected .dp-book {
+    transform: translate3d(0, -10px, 48px) rotateY(0deg) rotateX(0deg);
+  }
+
+  .dp-details__actions {
+    flex-direction: column;
+  }
+
+  .dp-details__actions .btn {
+    width: 100%;
+  }
+
+  .dp-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-book {
+    animation: none !important;
+    transition: transform 0.01ms linear !important;
+  }
+
+  .dp-details {
+    animation: none !important;
+  }
+}
